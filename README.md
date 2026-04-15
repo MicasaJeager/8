@@ -138,6 +138,15 @@ git push -u origin main
 1. Netlify ga `frontend/` papkani deploy qiling.
 2. Agar kerak bo'lsa CORS uchun backendda `CORS_ORIGIN` ni Netlify domain ga qo'ying.
 
+### Frontend: GitHub Pages (free, auto)
+
+Repo ichida `.github/workflows/deploy-frontend-pages.yml` qo'shilgan.
+`main` branchga push bo'lganda `frontend/` papkasi GitHub Pages ga avtomatik deploy qilinadi.
+
+Kutiladigan URL:
+
+`https://micasajeager.github.io/8/`
+
 ## Eslatma
 
 - Contract owner (manufacturer) boshqa accountlarga role beradi:
