@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logistics Blockchain Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Logistics Blockchain Dashboard</h1>
+      <p>
+        Product registration, live tracking, delivery status, authenticity check,
+        ownership transfer and full audit trail.
+      </p>
+      <div class="row">
+        <input
+          id="apiBaseUrl"
+          type="text"
+          placeholder="http://localhost:4000"
+          value="http://localhost:4000"
+        />
+        <button id="connectSocketBtn" type="button">Connect Live Socket</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>1) Register Product</h2>
+        <form id="registerForm">
+          <input id="serialNumber" placeholder="Serial Number" required />
+          <input id="productName" placeholder="Product Name" required />
+          <input id="metadataURI" placeholder="Metadata URI (IPFS/URL)" />
+          <input id="initialLocation" placeholder="Initial Location" required />
+          <button type="submit">Register</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>2) Subscribe Product Live Updates</h2>
+        <form id="subscribeForm">
+          <input id="subscribeProductRef" placeholder="Product ID or Serial" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>3) Update Location</h2>
+        <form id="locationForm">
+          <input id="locationProductRef" placeholder="Product ID or Serial" required />
+          <input id="newLocation" placeholder="New Location" required />
+          <button type="submit">Update Location</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>4) Update Delivery Status</h2>
+        <form id="statusForm">
+          <input id="statusProductRef" placeholder="Product ID or Serial" required />
+          <select id="statusValue">
+            <option value="created">created</option>
+            <option value="packed">packed</option>
+            <option value="intransit">intransit</option>
+            <option value="delivered">delivered</option>
+            <option value="returned">returned</option>
+          </select>
+          <button type="submit">Update Status</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>5) Transfer Ownership</h2>
+        <form id="transferForm">
+          <input id="transferProductRef" placeholder="Product ID or Serial" required />
+          <input id="newOwnerAddress" placeholder="New Owner Address (0x...)" required />
+          <input id="transferNote" placeholder="Transfer Note" />
+          <button type="submit">Transfer</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>6) Verify Authenticity</h2>
+        <form id="verifyForm">
+          <input id="verifySerial" placeholder="Serial Number" required />
+          <button type="submit">Verify</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>7) Full Audit Trail</h2>
+        <form id="auditForm">
+          <input id="auditProductRef" placeholder="Product ID or Serial" required />
+          <button type="submit">Fetch Audit</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Responses</h2>
+        <pre id="responseBox"></pre>
+      </section>
+
+      <section>
+        <h2>Live Event Feed</h2>
+        <pre id="eventFeed"></pre>
+      </section>
+    </main>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
